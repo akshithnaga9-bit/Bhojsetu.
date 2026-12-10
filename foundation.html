@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Foundation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+ margin:0;
+ font-family:Arial;
+ background:linear-gradient(rgba(255,255,255,0.85),rgba(255,255,255,0.85)),
+ url('https://images.unsplash.com/photo-1509099836639-18ba1795216d') center/cover;
+}
+.nav{
+ background:#2e7d32;
+ color:white;
+ padding:15px;
+ text-align:center;
+ position:relative;
+}
+.bell{position:absolute;right:20px;top:15px;cursor:pointer;}
+.dot{
+ width:10px;height:10px;background:red;border-radius:50%;
+ position:absolute;right:15px;top:10px;display:none;
+}
+.notify{
+ display:none;background:#fff3cd;margin:10px;padding:10px;border-radius:8px;cursor:pointer;
+}
+.container{padding:15px;}
+input{width:100%;padding:10px;margin-bottom:10px;border-radius:8px;}
+button{width:100%;padding:10px;background:#2e7d32;color:white;border:none;border-radius:8px;}
+.card{background:white;padding:10px;margin-top:10px;border-radius:8px;}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+🏠 SHIVANI CHILD HOME
+<span class="bell" onclick="openNotify()">🔔</span>
+<span id="dot" class="dot"></span>
+</div>
+
+<div id="notify" class="notify" onclick="showPosts()">
+🔔 Food available in your district (click)
+</div>
+
+<div class="container">
+
+<input id="search" placeholder="Search restaurant / food / location">
+<button onclick="search()">Search</button>
+
+<div id="res"></div>
+
+</div>
+
+<script>
+
+let district = localStorage.getItem("foundation_district") || "";
+let matched=[];
+
+function load(){
+ let posts = JSON.parse(localStorage.getItem("posts")) || [];
+ matched=[];
+
+ posts.forEach(x=>{
+  if(x.loc.toLowerCase().includes(district.toLowerCase())){
+   matched.push(x);
+  }
+ });
+
+ if(matched.length>0){
+  dot.style.display="block";
+ }
+}
+
+// notification
+function openNotify(){
+ if(matched.length>0){
+  notify.style.display="block";
+ }
+}
+
+// show posts
+function showPosts(){
+ res.innerHTML="";
+ matched.forEach(x=>{
+  res.innerHTML+=`
+  <div class="card">
+  <b>${x.name}</b><br>
+  ${x.food} (${x.qty})<br>
+  📍 ${x.loc}<br>
+  📞 ${x.con}
+  </div>`;
+ });
+
+ notify.style.display="none";
+ dot.style.display="none";
+}
+
+// search
+function search(){
+ let val = document.getElementById("search").value.toLowerCase();
+ let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+ res.innerHTML="";
+
+ posts.forEach(x=>{
+  if(
+   x.name.toLowerCase().includes(val) ||
+   x.food.toLowerCase().includes(val) ||
+   x.loc.toLowerCase().includes(val)
+  ){
+   res.innerHTML+=`
+   <div class="card">
+   <b>${x.name}</b><br>
+   ${x.food} (${x.qty})<br>
+   📍 ${x.loc}<br>
+   📞 ${x.con}
+   </div>`;
+  }
+ });
+}
+
+load();
+
+</script>
+
+</body>
+</html>

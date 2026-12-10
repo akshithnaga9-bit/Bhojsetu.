@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BhojSetu Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#fdf6ee;
+}
+
+.topbar{
+    padding:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    width:300px;
+    border-radius:10px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#ff5722;
+    color:white;
+    border:none;
+    border-radius:20px;
+}
+
+.switch{
+    display:flex;
+    gap:5px;
+    margin-bottom:10px;
+}
+
+.switch button{
+    background:#ddd;
+    color:black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">🍴 BhojSetu Login</div>
+
+<div class="container">
+<div class="card">
+
+<div class="switch">
+<button onclick="showProvider()">Provider</button>
+<button onclick="showFoundation()">Foundation</button>
+</div>
+
+<!-- Provider -->
+<form id="providerForm">
+<input id="pid" placeholder="Provider ID" required>
+<input id="ppass" type="password" placeholder="Password" required>
+<input id="provLoc" placeholder="Full Location (Plot, Street, District, State)" required>
+<input id="provCon" placeholder="Contact Number" required>
+<button>Login Provider</button>
+</form>
+
+<!-- Foundation -->
+<form id="foundationForm" style="display:none;">
+<input id="fid" placeholder="Foundation ID" required>
+<input id="fpass" type="password" placeholder="Password" required>
+<input id="fdist" placeholder="Enter District" required>
+<button>Login Foundation</button>
+</form>
+
+</div>
+</div>
+
+<script>
+function showProvider(){
+ providerForm.style.display="block";
+ foundationForm.style.display="none";
+}
+
+function showFoundation(){
+ providerForm.style.display="none";
+ foundationForm.style.display="block";
+}
+
+// Provider login
+providerForm.onsubmit = e=>{
+ e.preventDefault();
+
+ if(pid.value==="NAGAS.RESTRO" && ppass.value==="1234"){
+  localStorage.setItem("prov_name","NAGAS RESTRO");
+  localStorage.setItem("prov_location",provLoc.value);
+  localStorage.setItem("prov_contact",provCon.value);
+
+  location.href="provider.html";
+ }else alert("Wrong Provider Login");
+}
+
+// Foundation login
+foundationForm.onsubmit = e=>{
+ e.preventDefault();
+
+ if(fid.value==="SHIVANI.CHILD.HOME" && fpass.value==="1234"){
+  localStorage.setItem("foundation_district",fdist.value);
+  location.href="foundation.html";
+ }else alert("Wrong Foundation Login");
+}
+</script>
+
+</body>
+</html>

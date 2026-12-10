@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Provider</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+ margin:0;
+ font-family:Arial;
+ background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+ url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5') center/cover;
+ color:white;
+}
+.nav{padding:15px;text-align:center;background:rgba(0,0,0,0.8);}
+.container{padding:15px;}
+input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:none;}
+button{width:100%;padding:10px;background:#ff5722;color:white;border:none;border-radius:8px;}
+.post{background:rgba(255,255,255,0.2);padding:10px;margin-top:10px;border-radius:8px;}
+</style>
+</head>
+
+<body>
+
+<div class="nav">🍱 NAGAS RESTRO</div>
+
+<div class="container">
+
+<input id="food" placeholder="Food Name">
+<input id="qty" placeholder="Quantity">
+<input id="con" placeholder="Contact">
+
+<button onclick="add()">Post</button>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+con.value = localStorage.getItem("prov_contact") || "";
+
+function add(){
+ let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+ posts.push({
+  name: localStorage.getItem("prov_name"),
+  food: food.value,
+  qty: qty.value,
+  loc: localStorage.getItem("prov_location"),
+  con: con.value
+ });
+
+ localStorage.setItem("posts",JSON.stringify(posts));
+
+ show();
+
+ food.value=""; qty.value="";
+}
+
+function show(){
+ let posts = JSON.parse(localStorage.getItem("posts")) || [];
+ list.innerHTML="";
+
+ posts.forEach((x,i)=>{
+  list.innerHTML+=`
+  <div class="post">
+  <b>${x.name}</b><br>
+  ${x.food} (${x.qty})<br>
+  📍 ${x.loc}<br>
+  📞 ${x.con}
+  <button onclick="del(${i})">Delete</button>
+  </div>`;
+ });
+}
+
+function del(i){
+ let posts = JSON.parse(localStorage.getItem("posts")) || [];
+ posts.splice(i,1);
+ localStorage.setItem("posts",JSON.stringify(posts));
+ show();
+}
+
+show();
+</script>
+
+</body>
+</html>
